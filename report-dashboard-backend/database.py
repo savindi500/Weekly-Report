@@ -1,6 +1,4 @@
 
-
-
 from motor.motor_asyncio import AsyncIOMotorClient
 
 # 1. Paste your MongoDB Atlas connection string directly here
