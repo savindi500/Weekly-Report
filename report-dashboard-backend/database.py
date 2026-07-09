@@ -1,21 +1,13 @@
-from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
 
-# This creates a local database file named app.db
-SQLALCHEMY_DATABASE_URL = "sqlite:///./app.db"
 
-engine = create_engine(
-    SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False}
-)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
-Base = declarative_base()
-# Add this at the bottom of your database.py file
+from motor.motor_asyncio import AsyncIOMotorClient
 
-def get_db():
-    db = SessionLocal() # Make sure this matches your sessionmaker name (usually SessionLocal)
-    try:
-        yield db
-    finally:
-        db.close()
+# 1. Paste your MongoDB Atlas connection string directly here
+MONGO_URI = "mongodb+srv://ssavindi660_db_user:SavindiPass123@cluster0.9wrkdnp.mongodb.net/?appName=Cluster0"
+
+# 2. Create the async MongoDB client
+client = AsyncIOMotorClient(MONGO_URI)
+
+# 3. Select your database
+database = client["weekly_report_db"]
